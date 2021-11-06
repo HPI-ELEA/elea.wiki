@@ -9,7 +9,7 @@ Thread blocks do not continue until every thread has returned a result.
 
 In the below image the save field is set to return the `fib` variable, and the result array is stored to a variable called `result`.
 
-[[images/thread_block.png]]
+![thread_block](https://github.com/TimoKoetzing/elea/wiki/images/thread_block.png)
 
 Each thread has its own custom variable scope, that means that a thread cannot access variables defined in other threads, or the parent thread.
 By default, all variables in a child thread are undefined, however the `import` block can allow threads to fetch the value of a variable defined
