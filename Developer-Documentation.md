@@ -87,3 +87,6 @@ parts of the project.
 ## Blockly finicky stuff
 
 ## Known vulnerabilities
+
+Most general problems that can arise from wrong user input are discussed on the FAQ page.  
+As of right now, the run button is not controlled, which allows the user to start as many processes as he wants.
