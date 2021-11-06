@@ -41,7 +41,7 @@ It is for this reason that all floating (or 'unplugged') blocks are disabled, wh
 
 The following image shows how code is inserted into the generator function:
 
-[[images/generator_block_and_code.png]]
+![images/generator_block_and_code.png](https://github.com/TimoKoetzing/elea/wiki/images/generator_block_and_code.png)
 
 The generator must be called `main` and it must be saved globally so that the message handler can resume the function once a message is received.
 `main.next()` is what actually starts the execution of the generator, but when creating child threads with `Handler.createThread()` it is advised
@@ -65,7 +65,7 @@ The main logic flow of the message handler can be seen in the diagram below. Eac
 messages from different sources and a record of the latest receive request. If an incoming message has not been requested by stored recvRequest, then the message is put in the queue. When a recvRequest is made, the handler will check if there is a message queued from the requested source
 thread and, if not, will record the pending recvRequest.
 
-[[images/messagehandler.png]]
+![images/messagehandler.png](https://github.com/TimoKoetzing/elea/wiki/images/messagehandler.png)
 
 ## Variables
 
