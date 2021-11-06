@@ -18,7 +18,7 @@ in the parent thread. There is currently no way for variables to send values to 
 In the below example the variable `i` will have the value 21 inside the thread. Any changes to `i` inside that thread will not propagate to `i` in
 the parent.
 
-[[images/import_block.png]]
+![images/import_block.png](https://github.com/TimoKoetzing/elea/wiki/images/import_block.png)
 
 ## Developer Perspective
 The multi-threading system is designed around [web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers).
