@@ -9,7 +9,7 @@ Thread blocks do not continue until every thread has returned a result.
 
 In the below image the save field is set to return the `fib` variable, and the result array is stored to a variable called `result`.
 
-![thread_block](https://github.com/TimoKoetzing/elea/wiki/images/thread_block.png)
+![Thread block](images/thread_block.png "Thread block")
 
 Each thread has its own custom variable scope, that means that a thread cannot access variables defined in other threads, or the parent thread.
 By default, all variables in a child thread are undefined, however the `import` block can allow threads to fetch the value of a variable defined
@@ -18,7 +18,7 @@ in the parent thread. There is currently no way for variables to send values to 
 In the below example the variable `i` will have the value 21 inside the thread. Any changes to `i` inside that thread will not propagate to `i` in
 the parent.
 
-![images/import_block.png](https://github.com/TimoKoetzing/elea/wiki/images/import_block.png)
+![Import block](images/import_block.png "Import block")
 
 ## Developer Perspective
 The multi-threading system is designed around [web workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers).
@@ -41,7 +41,7 @@ It is for this reason that all floating (or 'unplugged') blocks are disabled, wh
 
 The following image shows how code is inserted into the generator function:
 
-![images/generator_block_and_code.png](https://github.com/TimoKoetzing/elea/wiki/images/generator_block_and_code.png)
+![Generator block](images/generator_block_and_code.png "Generator block")
 
 The generator must be called `main` and it must be saved globally so that the message handler can resume the function once a message is received.
 `main.next()` is what actually starts the execution of the generator, but when creating child threads with `Handler.createThread()` it is advised
@@ -65,7 +65,7 @@ The main logic flow of the message handler can be seen in the diagram below. Eac
 messages from different sources and a record of the latest receive request. If an incoming message has not been requested by stored recvRequest, then the message is put in the queue. When a recvRequest is made, the handler will check if there is a message queued from the requested source
 thread and, if not, will record the pending recvRequest.
 
-![images/messagehandler.png](https://github.com/TimoKoetzing/elea/wiki/images/messagehandler.png)
+![Messagehandler](images/messagehandler.png "Messagehandler")
 
 ## Variables
 
