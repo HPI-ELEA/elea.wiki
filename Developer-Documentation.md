@@ -1,92 +1,114 @@
+# Developer Documentation
+
 ## Introduction
 
 This document is a short piece of documentation to help future developers of the project hoping to build on this codebase.
 
-Written by Oscar Manglaras 2021-10-06
+Written by Oscar Manglaras 2021-10-06, Antony Kamp 2022-04-26.
 
 ## Structure
 
-All code for the server is stored inside the `static` directory. The top level of this directory contains the html files for the main pages of the application.
-`index.html` is the homepage, `faq.html` is for a future faw page, `workspace.html` contains the main application, and the visualisation
-pages are for future graphing of the results of the algorithm.
+All code for the server is stored inside the `static` directory. The top level of this directory contains the html files for the main pages of the application:
+
+- `index.html` is the homepage,
+- `faq.html` is for a future FAQ page,
+- `documentation.html` is a documentation of the blocks,
+- `workspace.html` contains the main application,
+- `legal.html` and `privacy.html` contain legal information.
 
 The contents of the further subdirectories are:
 
-### `build`
-
-This contains the Blockly source code, taken from the [Blockly Github](https://github.com/google/blockly), and installed as instructed
-[here](https://developers.google.com/blockly/guides/get-started/web#github).
-
-See the [Blockly](#Blockly-Finicky-Stuff) section before updating this.
-
 ### `css`
 
-Contains CSS stylesheets for the application. The initial build of Elea I worked with used mostly in-line or in-html styles, so this directory was not
-used as much as it should have been. There are still many styles that could be moved here to make maintenance easier, but I don't have a full
-grasp on the overall styling of the site, largely because of how spread out it is.
+Contains CSS stylesheets for the application. `globals.css` contains general information about the layout and fonts.
 
 ### `examples`
 
 This directory contains xml files for pre-defined Elea programs, which can be loaded into the workspace. The examples available through
 the examples tab of the header loads the xml from these files.
 
+### `export`
+
+This directory contains helper files for the exported version of the blockly code. Currently these helper files are:
+
+- `main.js` as initialization file and
+- `README.md` with instructions for the user
+
+### `blockDefinition`
+
+This directory contains layout information of the Blockly-blocks. You can find the functionality in the directory `scripts` in `newblock.js` and `threadblocks.js`.
+
 ### `scripts`
 
-The Javascript for the site. `acorn_interpreter.js` and `prism.js` are external libraries, and can generally be ignored.
+This folder contains most of the functionality.
 
-`newblock.js` contains the definitions for all the custom Elea blocks, as well as the generator code for each of those blocks.
-See [here](https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks) for how defining blocks works, and
-[here](https://developers.google.com/blockly/guides/create-custom-blocks/generating-code) for how code generation works.
-`threadblocks.js` is the same, but for the multi-threading blocks; it has been separated for readability.
+**`workspace.js`**
 
-Most of the important code occurs in `main.js`. This file handles Blockly setup, the triggering of Blockly code generation,
+`workspace.js` implements the functionality of in the workspace page. It forwards user requests from buttons to the correct module, eg. `blocklyHandling.js`, `exampleHandling.js`, `import.js`, `export.js`, `PlotHandler`. On the other hand, it helps modules with the function `addNewOutputEntry()` to show their results.
+
+**`blocklyHandling.js`**
+
+This file handles Blockly setup, the triggering of Blockly code generation,
 the creation of [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) to run that code,
 and the handling of messages between the browser thread and the web worker to control the code and the UI.
-This script also contains code for copying and downloading the Blockly program in either xml or js, something which
-could potentially be moved to a separate script to keep things easier to understand.
-
-`workspace.js` handles the dynamic loading of example workspaces without reloading the page. This is separate from main.js due
-to that script becoming uncomfortably long. The save/restore code from `main.js` could be moved here since it is thematically
-similar, and would clear up `main.js` to only be about generating and running the Blockly code.
-
-`MessageHandler.js` is used to handle multiple threads, and the messages passed between them. This will be covered in more detail in
-the [Multi-Threading](#Multi-Threading) section.
-
-`toolbox.js` dynamically loads the Blockly block palette into the html. This was very useful when every example
-had its own html page, but now that all pages have been merged into one it should probably be moved back into `workspace.html`.
-
-## How the workspace works
-
-## How `main.js` works
-
-`main.js` is where most of the application code is located. At the top of the file are a number of functions that implement various
-utilities, such as copying the workspace to xml, pasting xml into the workspace, downloading log files, etc. Most of these functions are triggered
-by options in the header. These functions should all be very self explanatory.
 
 Within these functions there is a section that declares various variables that will be used by other parts of the application.
 These variables are used for modifying the elements seen on screen, and for injecting Blockly code into the workspace.
 
-Most work happens in the `runCode()` function. This function generates the Javascript code (using the `getCode()` function), and
-adds various extra code in the form of text strings. This code is primarily used for logging, which has mostly been disabled.
-It also includes the code to load the MessageHandler.js script.
+It uses functions from `workspace.js` and `PlotHandler.js` to have control over the output area. On the other hand, `workspace.js` uses `blocklyHandling.js` to run an stop the code from execution.
+
+_How it executes code_
+
+Most work happens in the `runCode()` function. This function generates the Javascript code (using the `getCode()` function), and adds various extra code in the form of text strings. This code is primarily used for logging, which has mostly been disabled.
 
 This text string is loaded into a web worker, and run in a separate thread. Console output, and other future log messages,
-are sent to the original thread through the message passing system. `main.js` handles messages coming from the worker
-with the `handleMessageFromWorker()` function, which currently is only used to output print statements to the console
-output area on the page.
+are sent to the original thread through the message passing system. `blocklyHandling.js` handles messages coming from the worker
+with the `handleMessageFromWorker()` function.
 
-This document also used to contain a different run implementation using JSInterpreter, which provided the primary
-benefit of allowing user to 'step' through the code one block at a time. This has been removed, because JSInterpreter
-does not support new ES6 javascript features, but there is likely still some leftover pieces of code in this file, or other
-parts of the project.
 
-## Multi-Threading
+**`newblock.js`**
 
-### Known Issues
+`newblock.js` contains the generator code for each of those blocks.
+See [here](https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks) for how defining blocks works, and
+[here](https://developers.google.com/blockly/guides/create-custom-blocks/generating-code) for how code generation works.
+`threadblocks.js` is the same, but for the multi-threading blocks; it has been separated for readability.
 
-## Blockly finicky stuff
+Both are imported by `blocklyHandling.js`
 
-## Known vulnerabilities
+**`MessageHandler.js`**
 
-Most general problems that can arise from wrong user input are discussed on the FAQ page.  
-As of right now, the run button is not controlled, which allows the user to start as many processes as he wants.
+The `MessageHandler.js` is used to handle multiple threads, and the messages passed between them. This will be covered in more detail in the [Multi-Threading](#Multi-Threading) section. It uses different Worker depening on the execution environment (Browser or NodeJS).
+
+This forwards messages to the correct handler if neccessary, eg. the PlotHandler or CSVHandler. `blocklyHandling.js` and the Worker itself imports this file.
+
+**`PlotHandler.js` and `CSVHandler.js`**
+
+`PlotHandler.js` adds the ability to generate and save plots generated by data from Blockly code. With `CSVHandler.js` the user can generate CSV file.
+
+Both work similar. The MessageHandler recieves a Message, that it forwards to the an instance of a handler. This forwards the new data depending on the specified dataset to a concrete Worker. This saves the data and shows it if asked by `workspace.js` or `blocklyHandling.js`.
+
+**`import.js`**
+
+`import.js` works on importing certain workspaces, eg. examples or something the user uploaded. It provides functions to upload workspaces differently.
+
+It works together with `unsavedChangesHandling.js` and `workspace.js` uses this file mostly.
+
+**`export.js`**
+
+`export.js` provides functions to export data and code. The main function is to export a javascript project, that equals the generated blockly code. It exports a zip file containing adapted versions of `MessageHandler` and `CSVHandler`, because exported version run with NodeJS and not within a browser.
+
+It's functionality is mostly used by `workspace.js`. It uses functions from `unsavedChangesHandling.js` and collects data from `blocklyHandling.js`.
+
+**`unsavedChangesHandling.js`**
+
+This file provides a possibility to detect unsaved changes and protects the user. It works together with `import.js` and `export.js`.
+
+**`exampleHandling.js`**
+
+`exampleHandling.js` handles the dynamic loading of example workspaces without reloading the page.
+
+It uses functions from `import.js` to complete this job and `workspace.js` adds its functionality to buttons.
+
+**`blockDocumentation.js` and `documentation.js`**
+
+These files handle the documentation page. They load data from `blockDefinition`, prepares and shows them.
