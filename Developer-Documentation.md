@@ -112,3 +112,7 @@ It uses functions from `import.js` to complete this job, and `workspace.js` adds
 **`blockDocumentation.js` and `documentation.js`**
 
 These files handle the documentation page. They load data from `blockDefinition`, and prepare and show them.
+
+## Export JavaScript
+
+When exporting the blockly project, it has to make it compatible with nodeJS- instead of browser-environment and [Worker threads](https://nodejs.org/api/worker_threads.html) instead of [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers). This means moving away from ES6.
