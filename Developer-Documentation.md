@@ -34,7 +34,7 @@ This directory contains helper files for the exported version of the blockly cod
 
 ## `blockDefinition`
 
-This directory contains layout information of the Blockly-blocks. You can find the functionality in the directory `scripts` in `newblock.js` and `threadblocks.js`.
+This directory contains layout information of the Blockly-blocks. You can find the functionality in the directory `scripts` in `normalBlockBehaviour.js` and `threadBlockBehaviour.js`.
 
 ## `scripts`
 
@@ -63,12 +63,12 @@ This text string is loaded into a web worker and run in a separate thread. Conso
 are sent to the original thread through the message passing system. `blocklyHandling.js` handles messages coming from the Worker
 with the `handleMessageFromWorker()` function.
 
-### `newblock.js`
+### `normalBlockBehaviour.js`
 
-`newblock.js` contains the generator code for each of those blocks.
+`normalBlockBehaviour.js` contains the generator code for each of those blocks.
 See [here](https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks) for how defining blocks works, and
 [here](https://developers.google.com/blockly/guides/create-custom-blocks/generating-code) for how code generation works.
-`threadblocks.js` is the same, but for the multi-threading blocks.
+`threadBlockBehaviour.js` is the same, but for the multi-threading blocks.
 
 Both are imported by `blocklyHandling.js`.
 
