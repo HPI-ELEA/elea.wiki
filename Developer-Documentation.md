@@ -84,6 +84,10 @@ If necessary, this forwards messages to the correct handler, e.g., the PlotHandl
 
 Both work similarly. The MessageHandler receives a Message that it forwards to the instance of a handler. This forwards the new data depending on the specified dataset to a concrete PlotWorker. This saves the data and shows it if asked by `workspace.js` or `blocklyHandling.js`. The CSVHandler does the same with CSVWorkers.
 
+### `IOHAnalyzerHandler.js`
+
+`IOHAnalyzerHandler` is a weaker version of `PlotHandler.js` and `CSVHandler.js` for saving data and meta data, which can be used in the IOH-Analyzer. In comparison to `PlotHandler` and `CSVHandler` the `IOHAnalyzerHandler` doesn't use extra Worker. Everything lays in `logDB`.
+
 ### `import.js`
 
 `import.js` works on importing specified workspaces, e.g., examples or something the user uploaded. It provides functions to upload workspaces differently.
