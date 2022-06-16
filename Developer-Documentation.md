@@ -38,7 +38,9 @@ This directory contains layout information of the Blockly-blocks. You can find t
 
 ## `scripts`
 
-This folder contains most of the functionality.
+This folder contains most of the functionality. You can see the dependencies here:
+
+![workspace components](images/comp-workspace.png)
 
 ### `workspace.js`
 
@@ -76,7 +78,7 @@ Both are imported by `blocklyHandling.js`.
 
 The `MessageHandler.js` handles multiple threads and the messages passed between them. This will be covered in more detail in the [Multi-Threading](#Multi-Threading) section. It uses different types of workers depending on the execution environment (Browser or NodeJS).
 
-If necessary, this forwards messages to the correct handler, e.g., the PlotHandler or CSVHandler. `blocklyHandling.js` and the Worker itself imports this file.
+If necessary, this forwards messages to the correct handler, e.g., the PlotHandler or CSVHandler in `blocklyHandling.js`.
 
 ### `PlotHandler.js` and `CSVHandler.js`
 
@@ -92,13 +94,13 @@ Both work similarly. The MessageHandler receives a Message that it forwards to t
 
 `import.js` works on importing specified workspaces, e.g., examples or something the user uploaded. It provides functions to upload workspaces differently.
 
-It works with `unsavedChangesHandling.js`, and `workspace.js` mainly uses this file.
+It works with `unsavedChangesHandling.js` to reset the "unsaved changes detection", and `workspace.js` mainly uses this file to show a new workspace.
 
 ### `export.js`
 
 `export.js` provides functions to export data and code. The primary function is to export a javascript project that equals the generated blockly code. It exports a zip file containing adapted versions of `MessageHandler`, `PlotHandler`, `export`, `CSVHandler` and more, because exported version runs with NodeJS and not within a browser.
 
-Its functionality is mainly used by `workspace.js`. It uses functions from `unsavedChangesHandling.js` and collects data from `blocklyHandling.js`.
+Its functionality is mainly used by `workspace.js` to export collected data and the generated code. It uses functions from `unsavedChangesHandling.js` to reset the "unsaved changes detection" and collects events from Blockly from `blocklyHandling.js`.
 
 ### `fileUtils.js`
 
@@ -106,7 +108,7 @@ Its functionality is mainly used by `workspace.js`. It uses functions from `unsa
 
 ### `unsavedChangesHandling.js`
 
-This file provides a possibility to detect unsaved changes and protects the user. It works together with `import.js` and `export.js`.
+This file provides a possibility to detect unsaved changes and protects the user. It works together with `import.js` and `export.js`, which resets the status.
 
 ### `exampleHandling.js`
 
